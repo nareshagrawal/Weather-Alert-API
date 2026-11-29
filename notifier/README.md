@@ -3,22 +3,6 @@
 ## Objective
 Creating REST Spring Boot API
 
-### Maintainer 
-<table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>NUID</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Naresh Agrawal</td>
-            <td>001054600</td>
-        </tr>
-    </tbody>
-</table>
-
 ## Technology Stack
 * Spring Boot
 * MYSQL 

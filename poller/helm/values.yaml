@@ -20,6 +20,10 @@ secret:
     name: poller-dockercred
     type: kubernetes.io/dockerconfigjson
     dockerconfigjson:
+  # Set in your untracked myvalues.yaml (or --set secret.openweather.apiKey=...). Never commit it.
+  openweather:
+    name: poller-openweather
+    apiKey: ""
 
 image:
   repository: nareshagrawal/poller:latest
