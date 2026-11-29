@@ -6,12 +6,16 @@
 
 ## How it works
 
-```
- client ──REST──▶ webapp-backend ──▶ Kafka [watch] ──▶ poller ──every 30s──▶ OpenWeatherMap
-                     │ MySQL (RDS)                        │
-                     ▼                                    ▼
-                  users, watches,                  Kafka [weather] ──▶ notifier ──▶ MySQL (RDS)
-                  alert rules                                          (alert decisions)
+```mermaid
+flowchart TB
+    client(["Client"]) -->|"REST: /v1/user, /v1/watch"| backend["webapp-backend<br/>Spring Boot"]
+    backend --> db1[("MySQL on RDS<br/>users, watches, alert rules")]
+    backend -->|"watch created / updated / deleted"| watch{{"Kafka topic: watch"}}
+    watch --> poller["poller<br/>Spring Boot"]
+    poller <-->|"every 30 s per watched zip code"| owm[["OpenWeatherMap API"]]
+    poller -->|"reading + alert rules"| weather{{"Kafka topic: weather"}}
+    weather --> notifier["notifier<br/>Spring Boot"]
+    notifier -->|"ALERT_SEND / IGNORED_DUPLICATE /<br/>IGNORED_THRESHOLD_REACHED"| db2[("MySQL on RDS<br/>notifications")]
 ```
 
 | Service | Responsibility |
@@ -22,9 +26,30 @@
 
 Each service exposes Prometheus metrics (messages published and consumed per topic, publish latency).
 
-![Architecture](Arc.png)
-
 ## Platform
+
+```mermaid
+flowchart LR
+    dev(["Developer"]) -->|push| gh["GitHub"]
+    gh --> jenkins["Jenkins<br/>(provisioned with Ansible)"]
+    jenkins -->|"build and push images"| hub[("Docker Hub")]
+    jenkins -->|"helm upgrade"| svc
+
+    subgraph aws["AWS"]
+        subgraph k8s["Kubernetes cluster (kops, provisioned with Ansible)"]
+            ingress["NGINX ingress"] --> svc["webapp-backend · poller · notifier<br/>rolling updates, probes, HPA"]
+            svc <--> kafka{{"Kafka"}}
+            svc -.->|"metrics"| prom["Prometheus + Grafana"]
+            svc -.->|"logs"| efk["EFK: Elasticsearch, Fluentd, Kibana"]
+            ca["Cluster Autoscaler"]
+        end
+        rds[("RDS MySQL")]
+    end
+
+    user(["User"]) --> ingress
+    svc -->|"VPC peering"| rds
+    hub -.->|"pull"| svc
+```
 
 | Area | Implementation |
 | --- | --- |
