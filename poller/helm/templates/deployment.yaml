@@ -33,6 +33,12 @@ spec:
         - name: {{ .Chart.Name }}
           image: {{ .Values.image.repository }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: OPENWEATHER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secret.openweather.name }}-{{ .Release.Name }}
+                  key: OPENWEATHER_API_KEY
           ports:
             - name: poller9091
               containerPort: 9091

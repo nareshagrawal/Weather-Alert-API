@@ -3,22 +3,6 @@
 ## Objective
 Creating REST Spring Boot API
 
-### Maintainer 
-<table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>NUID</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Naresh Agrawal</td>
-            <td>001054600</td>
-        </tr>
-    </tbody>
-</table>
-
 ## Technology Stack
 * Spring Boot
 * MYSQL 
@@ -30,10 +14,11 @@ Creating REST Spring Boot API
 * Helm
 
 ## Running application locally
-- Run following commands in the root directory
+- Run following commands in the root directory (get a free API key at https://openweathermap.org/api)
 ```
 $ mvn package
 $ cd target
+$ export OPENWEATHER_API_KEY=<your-key>
 $ java -jar poller-latest.jar
 ```
 * Shutdown application locally

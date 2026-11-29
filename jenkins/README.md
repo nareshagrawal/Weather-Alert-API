@@ -5,22 +5,6 @@
 ## Objective
 Building Jenkins server, to deploye application on Kubernetes Cluster via CI/CD pipeline
 
-### Maintainer
-<table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>NUID</th>
-      </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Naresh Agrawal</td>
-            <td>001054600</td>
-        </tr>
-    </tbody>
-</table>
-
 ### Technology Stack
 * AWS
 * Ansible
@@ -28,7 +12,6 @@ Building Jenkins server, to deploye application on Kubernetes Cluster via CI/CD 
 ### Prerequisites
 * AWS CLI
 * Ansible
-
 
 ### Build Instructions
 - Run following commands in the root directory

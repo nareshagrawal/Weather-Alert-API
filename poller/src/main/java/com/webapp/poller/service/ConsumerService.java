@@ -8,6 +8,7 @@ import io.prometheus.client.Summary;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
 
 import org.springframework.kafka.core.KafkaTemplate;
@@ -31,6 +32,10 @@ public class ConsumerService {
     private KafkaTemplate<String, Object> kafkaTemplate;
 
     private final String TOPIC = "weather";
+
+    // Injected from the OPENWEATHER_API_KEY environment variable (see application.properties).
+    @Value("${openweather.api-key}")
+    private String openWeatherApiKey;
 
     Map<String,List<String>> watchInfo = new LinkedHashMap<>();
 
@@ -77,7 +82,7 @@ public class ConsumerService {
         for (Map.Entry<String, List<String>> watches : watchInfo.entrySet()) {
             String zipcode = watches.getKey();
 
-            String URL = "https://api.openweathermap.org/data/2.5/weather?zip=" + zipcode + "&units=imperial&appid=d9c347c35fb2f44eacf9625d8d403250";
+            String URL = "https://api.openweathermap.org/data/2.5/weather?zip=" + zipcode + "&units=imperial&appid=" + openWeatherApiKey;
             String weather = restTemplate.getForObject(URL, String.class);
             log.info("Call to weather API, Zipcode:"+zipcode);
             String weatherInfo =weather.substring(1,(weather.length()));
